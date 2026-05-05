@@ -4,10 +4,10 @@ import dotenv from "dotenv";
 
 import authRoutes from "./routes/authRoutes.js";
 import medicamentoRoutes from "./routes/medicamentoRoutes.js";
-
-import { conectarDB, sequelize } from "./config/database.js";
 import compraRoutes from "./routes/compraRoutes.js";
 import ventaRoutes from "./routes/ventaRoutes.js";
+
+import { connectDB, sequelize } from "./config/database.js";
 
 dotenv.config();
 
@@ -29,10 +29,12 @@ app.get("/", (req, res) => {
 });
 
 // DB
-conectarDB();
+connectDB(); // ✔ CORRECTO
 sequelize.sync();
 
 // servidor
+const PORT = process.env.PORT || 3000;
+
 app.listen(PORT, () => {
   console.log(`Servidor corriendo en puerto ${PORT}`);
 });
