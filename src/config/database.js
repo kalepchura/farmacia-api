@@ -1,7 +1,4 @@
 import { Sequelize } from "sequelize";
-import dotenv from "dotenv";
-
-dotenv.config();
 
 export const sequelize = new Sequelize(
   process.env.DB_NAME,
@@ -9,11 +6,20 @@ export const sequelize = new Sequelize(
   process.env.DB_PASSWORD,
   {
     host: process.env.DB_HOST,
-    dialect: "mysql"
+    port: process.env.DB_PORT,
+    dialect: "mysql",
+    logging: false,
+    dialectOptions: {
+      ssl: {
+        require: true,
+        rejectUnauthorized: false
+      }
+    }
   }
 );
 
-export const conectarDB = async () => {
+// Probar conexión
+export const connectDB = async () => {
   try {
     await sequelize.authenticate();
     console.log("Conectado a MySQL ✅");
